@@ -1,18 +1,7 @@
-# API 키
 .env
-.env.*
-
-# Python
-__pycache__/
-*.pyc
-
-# SQLite
-*.db
-*.sqlite3
-
-# 가상환경
+cafes.db
+cafes copy.db
 venv/
 .venv/
-
-# VS Code
-.vscode/
+__pycache__/
+*.pyc
