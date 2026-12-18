@@ -1,0 +1,1340 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>카페모여</title>
+    <style>
+        :root {
+            font-family: system-ui, 'Malgun Gothic', sans-serif;
+            color: #151515;
+            background: #f7f7f7
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0
+        }
+
+        header {
+            background: #fff;
+            border-bottom: 1px solid #e5e5e5;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .brand {
+            font-weight: 900;
+            font-size: 23px;
+            letter-spacing: -1px
+        }
+
+        button,
+        input,
+        select {
+            font: inherit
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible {
+            outline: 3px solid #777;
+            outline-offset: 2px
+        }
+
+        .ghost {
+            border: 1px solid #ccc;
+            background: white;
+            border-radius: 30px;
+            padding: 10px 16px
+        }
+
+        .hero {
+            padding: 62px 5%;
+            background: linear-gradient(120deg, #ececec, #fff)
+        }
+
+        .wrap {
+            max-width: 1180px;
+            margin: auto
+        }
+
+        .kicker {
+            font-size: 12px;
+            letter-spacing: 3px;
+            font-weight: 800;
+            color: #666
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 60px);
+            line-height: 1.18;
+            letter-spacing: -2px;
+            margin: 16px 0
+        }
+
+        .hero p {
+            color: #666
+        }
+
+        .search {
+            display: flex;
+            gap: 8px;
+            background: #fff;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 17px;
+            max-width: 690px;
+            margin-top: 26px;
+            box-shadow: 0 14px 28px #0000000b
+        }
+
+        .search input {
+            border: 0;
+            flex: 1;
+            min-width: 0;
+            padding: 12px;
+            outline: 0
+        }
+
+        .black {
+            background: #111;
+            color: #fff;
+            border: 0;
+            border-radius: 11px;
+            padding: 12px 20px;
+            font-weight: 700
+        }
+
+        .black:hover {
+            background: #333
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 255px minmax(0, 1fr);
+            gap: 25px;
+            padding: 35px 0
+        }
+
+        .panel,
+        .card {
+            background: #fff;
+            border: 1px solid #e4e4e4;
+            border-radius: 18px
+        }
+
+        .panel {
+            padding: 22px;
+            height: max-content
+        }
+
+        .panel h2 {
+            margin: 0 0 20px
+        }
+
+        .group {
+            border-top: 1px solid #eee;
+            padding: 18px 0
+        }
+
+        .group strong {
+            display: block;
+            margin-bottom: 10px
+        }
+
+        .group label {
+            display: block;
+            margin: 9px 0;
+            font-size: 14px;
+            color: #555
+        }
+
+        .group input {
+            accent-color: #111
+        }
+
+        .group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background: white
+        }
+
+        .head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px
+        }
+
+        .head h2 {
+            margin: 0
+        }
+
+        .head select {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background: #fff
+        }
+
+        .muted {
+            font-size: 13px;
+            color: #777
+        }
+
+        .map {
+            height: 270px;
+            background: repeating-linear-gradient(45deg, #ededed, #ededed 18px, #f5f5f5 18px, #f5f5f5 36px);
+            border: 1px solid #ddd;
+            border-radius: 18px;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            color: #555;
+            margin-bottom: 20px;
+            padding: 25px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 17px
+        }
+
+        .card {
+            overflow: hidden;
+            transition: transform .2s, box-shadow .2s
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px #00000012
+        }
+
+        .body {
+            padding: 20px
+        }
+
+        .body h3 {
+            margin: 0;
+            font-size: 21px
+        }
+
+        .body p {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6
+        }
+
+        .tag {
+            display: inline-block;
+            background: #eee;
+            border-radius: 7px;
+            padding: 6px 9px;
+            font-size: 12px;
+            color: #333;
+            margin: 3px 3px 3px 0
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 17px
+        }
+
+        .actions button {
+            flex: 1;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            padding: 11px;
+            background: #fff
+        }
+
+        .actions button:first-child {
+            background: #111;
+            color: #fff;
+            border-color: #111
+        }
+
+        .notice {
+            color: #777;
+            font-size: 12px;
+            margin: 20px 0
+        }
+
+        dialog {
+            border: 0;
+            border-radius: 18px;
+            padding: 25px;
+            max-width: 450px;
+            width: 90%;
+            box-shadow: 0 20px 60px #0004
+        }
+
+        dialog::backdrop {
+            background: #0007
+        }
+
+        @media(max-width:850px) {
+            .layout {
+                grid-template-columns: 1fr
+            }
+
+            .panel {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0 18px
+            }
+
+            .panel h2 {
+                grid-column: 1/-1
+            }
+        }
+
+        @media(max-width:550px) {
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            .panel {
+                display: block
+            }
+
+            .search {
+                flex-wrap: wrap
+            }
+
+            .search input {
+                flex-basis: 100%
+            }
+
+            .search button {
+                width: 100%
+            }
+
+            .hero {
+                padding: 42px 5%
+            }
+        }
+
+        /* Refined monochrome design system */
+        :root {
+            --ink: #101010;
+            --line: #e8e8e8;
+            --muted: #717171;
+            --surface: #fff;
+            --radius: 22px
+        }
+
+        body {
+            background: #f8f8f8;
+            -webkit-font-smoothing: antialiased
+        }
+
+        header {
+            padding: 18px clamp(18px, 5vw, 70px);
+            position: relative;
+            z-index: 2
+        }
+
+        .brand {
+            font-size: clamp(19px, 2vw, 24px);
+            letter-spacing: -1.2px
+        }
+
+        .hero {
+            padding: clamp(45px, 7vw, 88px) clamp(18px, 5vw, 70px);
+            background: radial-gradient(ellipse at 85% 20%, #e5e5e5, transparent 45%), linear-gradient(135deg, #f1f1f1, #fff 80%)
+        }
+
+        .hero h1 {
+            font-weight: 850;
+            letter-spacing: -2.6px;
+            line-height: 1.12
+        }
+
+        .hero p {
+            font-size: 15px;
+            line-height: 1.75
+        }
+
+        .search {
+            max-width: 720px;
+            border: 1px solid #e2e2e2;
+            border-radius: 20px;
+            padding: 7px;
+            box-shadow: 0 15px 35px #0000000b;
+            transition: box-shadow .2s, border-color .2s
+        }
+
+        .search:focus-within {
+            border-color: #888;
+            box-shadow: 0 15px 35px #00000014
+        }
+
+        .search input {
+            font-size: 15px;
+            padding: 14px 18px
+        }
+
+        .black {
+            border: 1px solid #111;
+            background: #111;
+            color: #fff;
+            border-radius: 12px;
+            min-height: 44px;
+            transition: background .2s, transform .2s, box-shadow .2s
+        }
+
+        .black:hover {
+            background: #303030;
+            box-shadow: 0 5px 14px #00000020;
+            transform: translateY(-1px)
+        }
+
+        .black:active,
+        .actions button:active,
+        .ghost:active {
+            transform: scale(.98)
+        }
+
+        .ghost {
+            min-height: 43px;
+            border-radius: 12px;
+            font-weight: 700;
+            transition: background .2s, border-color .2s
+        }
+
+        .ghost:hover {
+            background: #f1f1f1;
+            border-color: #999
+        }
+
+        .layout {
+            max-width: 1200px;
+            grid-template-columns: minmax(230px, 260px) minmax(0, 1fr);
+            gap: clamp(18px, 3vw, 34px);
+            padding: clamp(22px, 4vw, 44px) 20px
+        }
+
+        .panel {
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            padding: 24px;
+            box-shadow: 0 6px 24px #00000006
+        }
+
+        .panel h2 {
+            font-size: 19px;
+            letter-spacing: -.6px
+        }
+
+        .group {
+            padding: 19px 0
+        }
+
+        .group strong {
+            font-size: 14px
+        }
+
+        .group label {
+            line-height: 1.5;
+            cursor: pointer
+        }
+
+        .group label:has(input:disabled) {
+            cursor: not-allowed;
+            color: #999
+        }
+
+        .group select,
+        .head select {
+            min-height: 44px;
+            border-radius: 12px;
+            border-color: #e1e1e1;
+            padding: 10px 12px
+        }
+
+        .head {
+            margin: 2px 0 20px
+        }
+
+        .head h2 {
+            font-size: clamp(21px, 2.4vw, 27px);
+            letter-spacing: -1px
+        }
+
+        .map {
+            height: clamp(240px, 30vw, 355px);
+            border-radius: 22px;
+            border-color: #e5e5e5;
+            overflow: hidden
+        }
+
+        .grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: clamp(14px, 2vw, 22px)
+        }
+
+        .card {
+            border: 1px solid #eaeaea;
+            border-radius: 22px;
+            box-shadow: 0 6px 20px #00000008;
+            overflow: hidden;
+            transition: transform .22s, box-shadow .22s, border-color .22s
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 38px #00000016;
+            border-color: #d0d0d0
+        }
+
+        .body {
+            padding: clamp(17px, 2vw, 24px)
+        }
+
+        .body h3 {
+            font-size: clamp(18px, 2vw, 22px);
+            letter-spacing: -.65px;
+            line-height: 1.35
+        }
+
+        .body p {
+            /* min-height: 40px; */
+            line-height: 1.7;
+            overflow-wrap: anywhere
+        }
+
+        .tag {
+            background: #f3f3f3;
+            border: 1px solid #ededed;
+            border-radius: 999px;
+            padding: 6px 11px;
+            font-weight: 600
+        }
+
+        .actions {
+            gap: 9px;
+            margin-top: 20px
+        }
+
+        .actions button {
+            min-height: 44px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 750;
+            transition: background .2s, transform .2s, border-color .2s
+        }
+
+        .actions button:first-child:hover {
+            background: #333
+        }
+
+        .actions button:last-child:hover {
+            background: #f3f3f3;
+            border-color: #999
+        }
+
+        #more {
+            margin-top: 24px
+        }
+
+        dialog {
+            border-radius: 22px;
+            max-height: 85vh;
+            overflow: auto
+        }
+
+        dialog a {
+            color: #111;
+            font-weight: 700;
+            text-underline-offset: 4px
+        }
+
+        @media(max-width:900px) {
+            .layout {
+                grid-template-columns: 1fr
+            }
+
+            .panel {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0 20px
+            }
+
+            .panel h2 {
+                grid-column: 1/-1
+            }
+
+            .panel>.black {
+                grid-column: 1/-1
+            }
+
+            .map {
+                height: 310px
+            }
+        }
+
+        @media(max-width:620px) {
+            header {
+                padding: 15px 18px
+            }
+
+            .hero {
+                padding: 46px 20px 44px
+            }
+
+            .hero h1 {
+                letter-spacing: -1.7px
+            }
+
+            .layout {
+                padding: 20px 16px;
+                gap: 22px
+            }
+
+            .panel {
+                display: block;
+                padding: 19px
+            }
+
+            .panel h2 {
+                margin-bottom: 12px
+            }
+
+            .group {
+                padding: 14px 0
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 16px
+            }
+
+            .body {
+                padding: 19px
+            }
+
+            .body p {
+                min-height: 0
+            }
+
+            .map {
+                height: 250px
+            }
+
+            .head {
+                align-items: flex-start
+            }
+
+            .head select {
+                min-width: 110px
+            }
+
+            .search {
+                flex-direction: column;
+                gap: 3px
+            }
+
+            .search input {
+                width: 100%;
+                flex-basis: auto
+            }
+
+            .search .black {
+                width: 100%
+            }
+
+            .actions button {
+                font-size: 14px
+            }
+
+            .ghost {
+                padding: 10px 12px
+            }
+        }
+
+        @media(max-width:360px) {
+            .brand {
+                font-size: 17px
+            }
+
+            .ghost {
+                font-size: 12px
+            }
+
+            .hero h1 {
+                font-size: 30px
+            }
+
+            .head {
+                gap: 8px
+            }
+
+            .head h2 {
+                font-size: 20px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            *,
+            *::before,
+            *::after {
+                transition: none !important;
+                animation: none !important
+            }
+        }
+
+        .map-wrap {
+            position: relative;
+            width: 100%;
+        }
+
+        .map-location-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 10;
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        #map {
+            width: 100%;
+        }
+
+        /* 내 위치 로딩 */
+        .map-location-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .location-spinner {
+            display: inline-block;
+            width: 13px;
+            height: 13px;
+            border: 2px solid #ccc;
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: location-spin 0.7s linear infinite;
+            vertical-align: middle;
+            margin-right: 6px;
+        }
+
+        @keyframes location-spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        #map-text {
+            display: flex;
+            align-items: flex-end;
+            gap: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="brand">◼ 카페모여 <small style="font-size:11px;color:#888">BETA</small></div>
+    </header>
+    <section class="hero">
+        <div class="wrap">
+            <div class="kicker">FIND YOUR COFFEE MOMENT</div>
+            <h1>당신의 취향에 맞는<br>카페를 발견하세요.</h1>
+            <p>내 주변의 카페를 검색하고 카카오맵에서 상세정보를 확인하세요.</p>
+            <div class="search"><input id="query" placeholder="카페 이름 또는 키워드 검색" aria-label="카페 검색"><button id="search"
+                    class="black">카페 찾기 →</button></div>
+        </div>
+    </section>
+    <main class="wrap layout">
+        <aside class="panel">
+            <h2>☷ 검색 설정</h2>
+
+            <div class="group">
+                <strong>검색 반경</strong>
+                <select id="radius">
+                    <option value="500">500m</option>
+                    <option value="1000">1km</option>
+                    <option value="2000" selected>2km</option>
+                    <option value="3000">3km</option>
+                    <option value="5000">5km</option>
+                </select>
+            </div>
+
+            <div class="group">
+                <strong>카페 종류</strong>
+                <select id="category">
+                    <option value="">전체 종류</option>
+                </select>
+            </div>
+
+            <div class="group">
+                <strong>브랜드</strong>
+                <select id="brand">
+                    <option value="">전체 브랜드</option>
+                </select>
+            </div>
+
+            <button class="black" id="reset" style="width:100%">
+                초기화
+            </button>
+        </aside>
+        <section>
+            <div class="head">
+                <div id="map-text">
+                    <h2>주변 카페 <span id="count">0</span>곳</h2>
+                    <div class="muted" id="status">광주 중심 기준 · API 키 설정 필요</div>
+                </div>
+            </div>
+            <div class="map-wrap">
+                <button id="loc" class="black map-location-btn">
+                    <span>◎</span> 내 위치
+                </button>
+
+                <div id="map" class="map"></div>
+            </div>
+            <div id="cards" class="grid" aria-live="polite"></div><button id="more" class="black"
+                style="margin-top:18px" hidden>결과 더 보기</button>
+            <p class="notice">※ 카페 상세정보와 영업시간은 카카오맵에서 확인할 수 있습니다.</p>
+        </section>
+    </main>
+    <script>
+        const $ = id => document.getElementById(id);
+
+        let pos = {
+            lat: 35.1595,
+            lng: 126.8526
+        };
+
+        let map = null;
+        let markers = [];
+        let cafes = [];
+        let page = 1;
+        let hasMore = false;
+        let located = false;
+
+
+        // ======================================
+        // 거리 계산
+        // ======================================
+
+        function distance(cafe) {
+
+            const r = Math.PI / 180;
+
+            const a =
+                Math.sin((cafe.lat - pos.lat) * r / 2) ** 2 +
+                Math.cos(pos.lat * r) *
+                Math.cos(cafe.lat * r) *
+                Math.sin((cafe.lng - pos.lng) * r / 2) ** 2;
+
+            return 12742 * Math.atan2(
+                Math.sqrt(a),
+                Math.sqrt(1 - a)
+            );
+        }
+
+
+        // ======================================
+        // 카카오맵 상세 페이지 주소
+        // ======================================
+
+        function getKakaoMapUrl(cafe) {
+
+            return cafe.link ||
+                `https://place.map.kakao.com/${encodeURIComponent(cafe.id)}`;
+        }
+
+        function setLocationLoading(loading) {
+            const button = $("loc");
+
+            button.disabled = loading;
+
+            if (loading) {
+                button.innerHTML =
+                    '<span class="location-spinner"></span> 위치 확인 중...';
+            } else {
+                button.innerHTML = '<span>◎</span> 내 위치';
+            }
+        }
+
+        // ======================================
+        // 카페 목록 화면 출력
+        // ======================================
+
+        function render() {
+
+            const selectedCategory = $("category").value;
+            const selectedBrand = $("brand").value;
+
+            const arr = cafes
+                .filter(cafe => {
+                    const categoryMatch =
+                        !selectedCategory ||
+                        getCafeCategory(cafe) === selectedCategory;
+
+                    const brandMatch =
+                        !selectedBrand ||
+                        getCafeBrand(cafe) === selectedBrand;
+
+                    return categoryMatch && brandMatch;
+                })
+                .sort((a, b) => distance(a) - distance(b));
+
+            $("count").textContent = arr.length;
+
+            $("cards").replaceChildren();
+
+            for (const cafe of arr) {
+
+                const card = document.createElement("article");
+                card.className = "card";
+
+                // 카페 정보
+                const body = document.createElement("div");
+                body.className = "body";
+
+                const title = document.createElement("h3");
+                title.textContent = cafe.name;
+
+                // 거리
+                const distanceText = document.createElement("p");
+                distanceText.textContent = `${distance(cafe).toFixed(1)}km`;
+
+                // 주소
+                const address = document.createElement("p");
+                address.textContent = cafe.address || "주소 정보 없음";
+
+                // 전화번호
+                const phone = document.createElement("p");
+
+                phone.textContent = cafe.phone
+                    ? `☎ ${cafe.phone}`
+                    : "전화번호 정보 없음";
+
+                // 카테고리 태그
+                const tag = document.createElement("span");
+                tag.className = "tag";
+                tag.textContent = cafe.category
+                    ? cafe.category.split(" > ").pop()
+                    : "카페";
+
+                // 상세보기 버튼
+                const actions = document.createElement("div");
+                actions.className = "actions";
+
+                const detailButton = document.createElement("button");
+
+                detailButton.textContent = "카카오맵에서 상세보기 ↗";
+
+                detailButton.onclick = () => {
+
+                    window.open(
+                        getKakaoMapUrl(cafe),
+                        "_blank",
+                        "noopener,noreferrer"
+                    );
+
+                };
+
+                actions.append(detailButton);
+
+                body.append(
+                    title,
+                    distanceText,
+                    address,
+                    phone,
+                    tag,
+                    actions
+                );
+
+                card.append(body);
+
+                $("cards").append(card);
+            }
+
+            // 더 보기 버튼
+            $("more").hidden = !hasMore;
+
+            // 지도 마커 갱신
+            if (map) {
+
+                markers.forEach(marker => {
+                    marker.setMap(null);
+                });
+
+                markers = [];
+
+                const bounds = new kakao.maps.LatLngBounds();
+
+                for (const cafe of arr) {
+
+                    const position = new kakao.maps.LatLng(
+                        cafe.lat,
+                        cafe.lng
+                    );
+
+                    const marker = new kakao.maps.Marker({
+                        map,
+                        position
+                    });
+
+                    kakao.maps.event.addListener(
+                        marker,
+                        "click",
+                        () => {
+
+                            window.open(
+                                getKakaoMapUrl(cafe),
+                                "_blank",
+                                "noopener,noreferrer"
+                            );
+
+                        }
+                    );
+
+                    markers.push(marker);
+
+                    bounds.extend(position);
+                }
+
+                if (arr.length > 0) {
+                    map.setBounds(bounds);
+                }
+            }
+        }
+
+
+        // ======================================
+        // 카페 검색 API
+        // ======================================
+
+        async function load(more = false) {
+
+            if (!more) {
+
+                page = 1;
+                cafes = [];
+
+            }
+
+            const params = new URLSearchParams({
+
+                lat: pos.lat,
+                lng: pos.lng,
+                radius: $("radius").value,
+                page,
+                query: $("query").value.trim()
+
+            });
+
+            $("status").textContent = "카페 검색 중...";
+
+            $("more").disabled = true;
+
+            try {
+
+                const response = await fetch(
+                    "/api/cafes?" + params
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.error || "카페 검색에 실패했습니다."
+                    );
+
+                }
+
+                const existingIds = new Set(
+                    cafes.map(cafe => cafe.id)
+                );
+
+                const newCafes = data.items.filter(
+                    cafe => !existingIds.has(cafe.id)
+                );
+
+                cafes.push(...newCafes);
+
+                // 카테고리 및 브랜드 목록 자동 갱신
+                updateCategoryOptions();
+
+                hasMore = data.hasMore;
+
+                $("status").textContent =
+                    (located ? "내 위치" : "광주 중심") +
+                    " 기준 · " +
+                    $("radius").selectedOptions[0].text +
+                    " · " +
+                    cafes.length +
+                    "곳";
+
+            } catch (error) {
+
+                hasMore = false;
+
+                $("status").textContent = error.message;
+
+            } finally {
+
+                $("more").disabled = false;
+
+            }
+
+            render();
+        }
+
+
+        // ======================================
+        // 카카오 지도 초기화
+        // ======================================
+
+        async function init() {
+
+            try {
+
+                const response = await fetch("/api/config");
+
+                const config = await response.json();
+
+                if (!config.mapKey) {
+
+                    $("map").textContent =
+                        "카카오맵 JavaScript API 키를 설정해 주세요.";
+
+                    return;
+                }
+
+                const script = document.createElement("script");
+
+                script.src =
+                    "https://dapi.kakao.com/v2/maps/sdk.js" +
+                    "?autoload=false&appkey=" +
+                    encodeURIComponent(config.mapKey);
+
+                script.onload = () => {
+
+                    kakao.maps.load(() => {
+
+                        map = new kakao.maps.Map(
+                            $("map"),
+                            {
+                                center: new kakao.maps.LatLng(
+                                    pos.lat,
+                                    pos.lng
+                                ),
+                                level: 5
+                            }
+                        );
+
+                        render();
+
+                    });
+
+                };
+
+                script.onerror = () => {
+
+                    $("map").textContent =
+                        "지도 로드 실패: JavaScript 키와 도메인 설정을 확인하세요.";
+
+                };
+
+                document.head.append(script);
+
+            } catch (error) {
+
+                $("map").textContent =
+                    "지도 설정을 불러오지 못했습니다.";
+
+            }
+        }
+
+
+        // ======================================
+        // 검색 이벤트
+        // ======================================
+
+        $("search").onclick = () => load();
+
+        $("query").onkeydown = event => {
+
+            if (event.key === "Enter") {
+                load();
+            }
+
+        };
+
+        $("radius").onchange = () => load();
+
+        $("category").onchange = () => render();
+        $("brand").onchange = () => render();
+
+
+        // ======================================
+        // 더 보기
+        // ======================================
+
+        $("more").onclick = () => {
+
+            if (!hasMore) return;
+
+            page++;
+
+            load(true);
+
+        };
+
+
+        // ======================================
+        // 내 위치 검색
+        // ======================================
+
+        $("loc").onclick = () => {
+            if (!navigator.geolocation) {
+                $("status").textContent =
+                    "현재 브라우저에서 위치 기능을 지원하지 않습니다.";
+                return;
+            }
+
+            setLocationLoading(true);
+            $("status").textContent = "현재 위치를 확인하고 있습니다...";
+
+            navigator.geolocation.getCurrentPosition(
+                position => {
+                    pos = {
+                        lat: position.coords.latitude,
+                        lng: position.coords.longitude
+                    };
+
+                    located = true;
+
+                    if (map) {
+                        map.setCenter(
+                            new kakao.maps.LatLng(pos.lat, pos.lng)
+                        );
+                    }
+
+                    load().finally(() => {
+                        setLocationLoading(false);
+                    });
+                },
+                error => {
+                    setLocationLoading(false);
+
+                    if (error.code === 1) {
+                        $("status").textContent =
+                            "위치 권한을 허용해 주세요.";
+                    } else if (error.code === 2) {
+                        $("status").textContent =
+                            "현재 위치를 확인할 수 없습니다.";
+                    } else {
+                        $("status").textContent =
+                            "위치 확인 시간이 초과되었습니다.";
+                    }
+                },
+                {
+                    enableHighAccuracy: true,
+                    timeout: 15000,
+                    maximumAge: 0
+                }
+            );
+        };
+
+        // 카페 종류: 세 번째 항목
+        function getCafeCategory(cafe) {
+            const categories = (cafe.category || "").split(" > ");
+            return categories[2] || "";
+        }
+
+        // 브랜드: 마지막 항목
+        function getCafeBrand(cafe) {
+            const categories = (cafe.category || "").split(" > ");
+            return categories[categories.length - 1] || "";
+        }
+
+        function updateCategoryOptions() {
+            const categories = [...new Set(
+                cafes.map(getCafeCategory).filter(Boolean)
+            )].sort();
+
+            const brands = [...new Set(
+                cafes.map(getCafeBrand).filter(Boolean)
+            )].sort();
+
+            const categorySelect = $("category");
+            const brandSelect = $("brand");
+
+            const selectedCategory = categorySelect.value;
+            const selectedBrand = brandSelect.value;
+
+            categorySelect.replaceChildren(
+                new Option("전체 종류", ""),
+                ...categories.map(value => new Option(value, value))
+            );
+
+            brandSelect.replaceChildren(
+                new Option("전체 브랜드", ""),
+                ...brands.map(value => new Option(value, value))
+            );
+
+            categorySelect.value = categories.includes(selectedCategory)
+                ? selectedCategory : "";
+
+            brandSelect.value = brands.includes(selectedBrand)
+                ? selectedBrand : "";
+        }
+
+        // ======================================
+        // 초기화 버튼
+        // ======================================
+
+        $("reset").onclick = () => {
+
+            $("query").value = "";
+
+            $("radius").value = "2000";
+
+            $("category").value = "";
+            $("brand").value = "";
+
+            load();
+
+        };
+
+
+        // ======================================
+        // 최초 실행
+        // ======================================
+
+        init();
+
+        load();
+
+    </script>
+</body>
+
+</html>
